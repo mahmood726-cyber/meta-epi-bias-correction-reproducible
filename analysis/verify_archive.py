@@ -2,7 +2,7 @@
   python analysis/verify_archive.py            verify
   python analysis/verify_archive.py --build    (re)write SOURCE_SHA256.json and app/app-manifest.json (archive builders only)
 Checks: SHA-256 inventory of every file; app snapshots match their git-blob manifest (commits b84f90a / 0ca6f4f);
-app/original + bench/patches/*.patch == app/fixed byte for byte (needs git); expected counts present; release placeholders;
+app/original + bench/patches/*.patch == app/fixed byte for byte (needs git); expected counts present; allmeta release and DOI filled;
 metadata titles agree; no CR bytes in text files authored here."""
 import hashlib, json, subprocess, sys, tempfile, shutil
 from pathlib import Path
@@ -59,13 +59,13 @@ def verify():
         assert k in exp, 'expected value missing: ' + k
     for name in ['README.md', 'CITATION.cff', '.zenodo.json']:
         t = (ROOT / name).read_text(encoding='utf-8')
-        assert '<ALLMETA_RELEASE>' in t, 'release placeholder missing in ' + name
+        assert 'v1.10.0' in t and '10.5281/zenodo.24515927' in t and '<ALLMETA' not in t, 'allmeta release and DOI missing in ' + name
     assert json.loads((ROOT / '.zenodo.json').read_text(encoding='utf-8'))['title'] == TITLE
     assert ('title: "' + TITLE + '"') in (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
     for p in [ROOT / x for x in ['README.md', 'CITATION.cff', '.zenodo.json', 'validate.R', 'PREREG.md']] + sorted((ROOT / 'analysis').glob('*')):
         assert b'\r' not in p.read_bytes(), 'CR byte in ' + p.relative_to(ROOT).as_posix()
     print(f'ARCHIVE PASS: {len(inv)} files match SOURCE_SHA256.json; app/original ({len(man["original"]["files"])} files) and '
-          f'app/fixed ({len(man["fixed"]["files"])} files) match their git blobs; original + patches == fixed; release placeholders pending')
+          f'app/fixed ({len(man["fixed"]["files"])} files) match their git blobs; original + patches == fixed; allmeta release and DOI filled')
 
 if __name__ == '__main__':
     build() if '--build' in sys.argv else verify()

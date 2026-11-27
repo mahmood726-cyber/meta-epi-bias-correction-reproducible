@@ -21,6 +21,6 @@ references:
     authors:
       - family-names: Ahmad
         given-names: Mahmood
-    version: "<ALLMETA_RELEASE>"
-    url: "<ALLMETA_RELEASE>"
-    notes: "isPartOf series; the next allmeta release (pending); DOI <ALLMETA_RELEASE_DOI>; allmeta main at 31e48df21ba12b1d69618417387714e5d897811b during this work"
+    version: "v1.10.0"
+    url: "https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0"
+    notes: "isPartOf series; allmeta release v1.10.0; DOI 10.5281/zenodo.24515927; allmeta main at 31e48df21ba12b1d69618417387714e5d897811b during this work"

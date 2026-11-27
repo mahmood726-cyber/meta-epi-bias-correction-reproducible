@@ -7,7 +7,7 @@
 
 At archive build time the corrections were **not** pushed to or merged into that repository. The allmeta suite is not the
 object under test; its main branch was at `31e48df21ba12b1d69618417387714e5d897811b` when this work was done.
-Release: <ALLMETA_RELEASE>; DOI <ALLMETA_RELEASE_DOI>.
+Release: allmeta v1.10.0, https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0; DOI 10.5281/zenodo.24515927.
 
 ## Scope
 1. **As committed.** Does a clean re-run of the five scripts (README order, R 4.6.0, metafor 5.2-1) reproduce every
